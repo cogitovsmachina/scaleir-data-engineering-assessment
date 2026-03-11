@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Engineer Assessment — Answers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #22263a;
+      --border: #2e334d;
+      --accent: #6366f1;
+      --accent2: #818cf8;
+      --accent-glow: rgba(99,102,241,0.15);
+      --green: #10b981;
+      --yellow: #f59e0b;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --radius: 12px;
+      --sidebar-w: 260px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* ── LAYOUT ── */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: var(--sidebar-w);
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      z-index: 100;
+    }
+
+    .sidebar-logo {
+      padding: 24px 20px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-logo .role {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--accent2);
+      margin-bottom: 4px;
+    }
+
+    .sidebar-logo h2 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .sidebar-nav {
+      padding: 16px 12px;
+      flex: 1;
+    }
+
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 400;
+      transition: all 0.15s;
+      margin-bottom: 2px;
+    }
+
+    .sidebar-nav a:hover,
+    .sidebar-nav a.active {
+      background: var(--accent-glow);
+      color: var(--accent2);
+    }
+
+    .sidebar-nav a .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      background: var(--surface2);
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-dim);
+      flex-shrink: 0;
+    }
+
+    .sidebar-nav a.active .num,
+    .sidebar-nav a:hover .num {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* ── MAIN ── */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      max-width: 100%;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #0f1117 0%, #1a1d27 50%, #1e1f3a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 64px 60px 52px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-glow);
+      border: 1px solid rgba(99,102,241,0.3);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent2);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span { color: var(--accent2); }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+    }
+
+    .hero-stat { text-align: left; }
+    .hero-stat .val {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent2);
+    }
+    .hero-stat .label {
+      font-size: 12px;
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    /* ── CONTENT ── */
+    .content {
+      padding: 48px 60px 80px;
+      max-width: 880px;
+    }
+
+    /* ── QUESTION CARD ── */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 32px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .q-card:hover { border-color: rgba(99,102,241,0.4); }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 24px 28px 20px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .q-num {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 1px;
+    }
+
+    .q-title-wrap { flex: 1; }
+
+    .q-question {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    .q-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 100px;
+      letter-spacing: 0.3px;
+    }
+
+    .tag-meta    { background: rgba(59,130,246,0.15); color: #60a5fa; }
+    .tag-sql     { background: rgba(16,185,129,0.15); color: #34d399; }
+    .tag-supabase{ background: rgba(245,158,11,0.15); color: #fbbf24; }
+    .tag-pipeline{ background: rgba(99,102,241,0.15); color: #a5b4fc; }
+    .tag-monitor { background: rgba(239,68,68,0.15);  color: #f87171; }
+    .tag-debug   { background: rgba(168,85,247,0.15); color: #c084fc; }
+
+    .q-toggle {
+      color: var(--text-dim);
+      font-size: 18px;
+      padding: 4px;
+      transition: transform 0.2s;
+    }
+
+    .q-card.open .q-toggle { transform: rotate(180deg); }
+
+    .q-body {
+      padding: 28px 28px 28px 28px;
+      display: none;
+    }
+
+    .q-card.open .q-body { display: block; }
+
+    /* ── ANSWER CONTENT ── */
+    .q-body h3 {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent2);
+      margin: 24px 0 10px;
+    }
+
+    .q-body h3:first-child { margin-top: 0; }
+
+    .q-body p {
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-size: 14.5px;
+    }
+
+    .q-body ul, .q-body ol {
+      color: var(--text-muted);
+      padding-left: 20px;
+      margin-bottom: 14px;
+      font-size: 14.5px;
+    }
+
+    .q-body li { margin-bottom: 6px; line-height: 1.65; }
+
+    .q-body strong { color: var(--text); font-weight: 600; }
+
+    .q-body code:not(.hljs) {
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      color: #fbbf24;
+    }
+
+    .q-body pre {
+      background: #1e2030 !important;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 14px 0 18px;
+      font-size: 13px;
+    }
+
+    .q-body pre code {
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 13px !important;
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+      color: inherit !important;
+    }
+
+    .callout {
+      background: var(--accent-glow);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 12px 16px;
+      margin: 14px 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .callout strong { color: var(--accent2); }
+
+    .callout-green {
+      background: rgba(16,185,129,0.1);
+      border-left-color: var(--green);
+    }
+    .callout-green strong { color: #34d399; }
+
+    .callout-yellow {
+      background: rgba(245,158,11,0.1);
+      border-left-color: var(--yellow);
+    }
+    .callout-yellow strong { color: #fbbf24; }
+
+    .step-list { list-style: none; padding: 0; counter-reset: steps; }
+    .step-list li {
+      counter-increment: steps;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+    .step-list li::before {
+      content: counter(steps);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ── SECTION DIVIDER ── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-dim);
+      margin: 48px 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; }
+      .hero { padding: 40px 24px 32px; }
+      .hero h1 { font-size: 26px; }
+      .hero-stats { gap: 20px; }
+      .content { padding: 32px 24px 60px; }
+      .q-header { padding: 18px 20px 14px; }
+      .q-body { padding: 20px 20px; }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="role">Data Engineer</div>
+      <h2>Assessment Answers</h2>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#q1"><span class="num">1</span> Meta Leads Discrepancy</a>
+      <a href="#q2"><span class="num">2</span> Insights vs. Retrieval API</a>
+      <a href="#q3"><span class="num">3</span> Idempotent Ingestion Design</a>
+      <a href="#q4"><span class="num">4</span> Token Permission Error</a>
+      <a href="#q5"><span class="num">5</span> Lead Source Attribution</a>
+      <a href="#q6"><span class="num">6</span> Monitoring & Alerting</a>
+      <a href="#q7"><span class="num">7</span> Safe Production Backfill</a>
+      <a href="#q8"><span class="num">8</span> Supabase Debug: CRM vs. Ad Table</a>
+      <a href="#q9"><span class="num">9</span> Supabase Pipeline Safety</a>
+      <a href="#q10"><span class="num">10</span> Canonical Key Constraint Failure</a>
+    </nav>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main class="main">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-badge">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="6" fill="#6366f1"/></svg>
+        Role: Data Engineer
+      </div>
+      <h1>Assessment <span>Responses</span></h1>
+      <p>Detailed answers covering Meta API debugging, idempotent pipeline design, Supabase data modeling, and production safety patterns.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="val">10</div><div class="label">Questions</div></div>
+        <div class="hero-stat"><div class="val">4</div><div class="label">Domains</div></div>
+        <div class="hero-stat"><div class="val">SQL</div><div class="label">Queries Included</div></div>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <div class="section-label">Meta API &amp; Leads Debugging</div>
+
+      <!-- Q1 -->
+      <div class="q-card open" id="q1">
+        <div class="q-header" onclick="toggleCard(this)">
+          <div class="q-num">1</div>
+          <div class="q-title-wrap">
+            <div class="q-question">Meta shows 647 leads for an account, but the warehouse has 221 and the CRM has fresh contacts. Walk me through your debugging plan.</div>
+            <div class="q-tags">
+              <span class="tag tag-meta">#Meta API</span>
+              <span class="tag tag-debug">#Debugging</span>
+              <span class="tag tag-pipeline">#Pipeline</span>
+            </div>
+          </div>
+          <div class="q-toggle">▾</div>
+        </div>
+        <div class="q-body">
+          <h3>Step 1 — Align the Comparison Baseline</h3>
+          <p>Before assuming data loss, I'd confirm all three systems are measuring the <strong>same thing</strong>:</p>
+          <ul>
+            <li>Meta dashboard vs. warehouse: same date range, same ad account scope, same campaign/ad set filters?</li>
+            <li>Meta counts <em>submissions</em>; warehouse may store <em>unique leads</em> after deduplication — clarify whether 647 includes duplicates.</li>
+            <li>CRM "fresh contacts" — are these from Meta only, or mixed with manual imports, form submissions, and other sources?</li>
+          </ul>
+
+          <h3>Step 2 — Audit Pipeline Ingestion Logs</h3>
+          <ul>
+            <li>Pull ingestion job run history: any failed runs, partial runs, or jobs that hit rate limits and silently skipped pages?</li>
+            <li>Check if the first successful sync occurred <em>after</em> some leads were already old (API data retention window).</li>
+            <li>Look for records in a <strong>dead-letter / error table</strong> that failed validation or constraint checks.</li>
+          </ul>
+
+          <h3>Step 3 — Validate Meta API Pagination</h3>
+          <p>The most common silent failure: the ingestion code reads page 1 but never follows <code>paging.cursors.after</code> until the full list is consumed.</p>
+          <pre><code class="language-python"># Minimal pagination probe — confirm all pages are consumed
+import requests
+
+url = f"https://graph.facebook.com/v18.0/{AD_ACCOUNT_ID}/leads"
+params = {"access_token": TOKEN, "limit": 100, "fields": "id,created_time"}
+total = 0
+
+while url:
+    r = requests.get(url, params=params).json()
+    total += len(r.get("data", []))
+    url = r.get("paging", {}).get("next")
+    params = {}  # next URL already includes params
+
+print(f"Total leads via API: {total}")  # should match Meta dashboard</code></pre>
+
+          <h3>Step 4 — Diff Lead IDs Between Systems</h3>
+          <pre><code class="language-sql">-- Leads in Meta API result set not present in warehouse
+SELECT api.lead_id
+FROM   meta_api_leads_snapshot api
+LEFT JOIN warehouse_leads wh ON wh.meta_lead_id = api.lead_id
+WHERE  wh.meta_lead_id IS NULL;
+
+-- Check dedup logic: any lead_id appearing more than once?
+SELECT meta_lead_id, COUNT(*) AS cnt
+FROM   warehouse_leads
+GROUP BY meta_lead_id
+HAVING COUNT(*) > 1;</code></pre>
+
+          <h3>Step 5 — Scope &amp; Token Coverage</h3>
+          <ul>
+            <li>Is the token scoped to all campaigns under the account, or only to active ad sets? Paused/archived ads still generate leads.</li>
+            <li>Run the Graph API <code>/me/adaccounts</code> endpoint and compare the <code>account_id</code> list with what the pipeline is iterating over.</li>
+          </ul>
+
+          <div class="callout-yellow callout">
+            <strong>Root causes ranked by frequency:</strong> (1) Pagination bug, (2) Date-range mismatch, (3) Deduplication removing valid records, (4) Token scope doesn't cover all ad accounts, (5) API data retention / GDPR deletion reducing history.
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="q-card open" id="q2">
+        <div class="q-header" onclick="toggleCard(this)">
+          <div class="q-num">2</div>
+          <div class="q-title-wrap">
+            <div class="q-question">Explain why Meta Insights can show lead activity while the Meta lead retrieval endpoint for individual ads returns zero lead objects.</div>
+            <div class="q-tags">
+              <span class="tag tag-meta">#Meta API</span>
+              <span class="tag tag-debug">#Insights API</span>
+            </div>
+          </div>
+          <div class="q-toggle">▾</div>
+        </div>
+        <div class="q-body">
+          <p>These two systems are fundamentally different — they measure different things from different internal stores:</p>
+
+          <h3>1 — Different Data Sources &amp; Latency</h3>
+          <p><strong>Meta Insights</strong> is an aggregated <em>metrics</em> system. It counts events (e.g., <code>leads</code> metric) from Meta's internal event telemetry pipeline, which is near-real-time but eventually consistent. The <strong>Leads retrieval endpoint</strong> (<code>/&lt;AD_ID&gt;/leads</code>) queries a separate <em>lead objects store</em> that is write-consistent but can lag behind Insights by minutes to hours.</p>
+
+          <h3>2 — GDPR / Data Deletion</h3>
+          <p>If a user exercised a data deletion right, the lead <em>object</em> is removed from the retrieval store, but the aggregated <em>count</em> in Insights is not retroactively decremented (it records the event, not the object).</p>
+
+          <h3>3 — Form-Level vs. Ad-Level Retrieval</h3>
+          <p>Leads are stored against the <strong>Lead Form</strong> (<code>leadgen_form_id</code>), not necessarily against the individual ad. Querying <code>/&lt;AD_ID&gt;/leads</code> will only return results if that ad has a directly attached form. If the form is shared across multiple ads or attached at the ad set level, you must query <code>/&lt;FORM_ID&gt;/leads</code> instead.</p>
+
+          <h3>4 — Token Type Mismatch</h3>
+          <p>Insights can be queried with a <strong>User access token</strong>, but the lead retrieval endpoint requires a <strong>Page access token</strong> with <code>leads_retrieval</code> permission. A user token without proper page delegation will return an empty array (<code>data: []</code>) rather than an explicit error.</p>
+
+          <h3>5 — Time Range &amp; Timezone Offset</h3>
+          <p>Insights default timezone follows the ad account timezone. Leads retrieval returns UTC timestamps. A query with an explicit <code>time_range</code> in Insights may cover events that fall outside the naive UTC comparison in the retrieval query.</p>
+
+          <div class="callout">
+            <strong>Key takeaway:</strong> Always query leads at the <code>/&lt;FORM_ID&gt;/leads</code> level using a Page access token to get reliable results. Cross-validate counts against Insights only after normalizing for timezone, GDPR deletions, and deduplication.
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="q-card open" id="q3">
+        <div class="q-header" onclick="toggleCard(this)">
+          <div class="q-num">3</div>
+          <div class="q-title-wrap">
+            <div class="q-question">How would you design an idempotent Meta lead ingestion pipeline into a warehouse?</div>
+            <div class="q-tags">
+              <span class="tag tag-pipeline">#Pipeline Design</span>
+              <span class="tag tag-meta">#Meta API</span>
+              <span class="tag tag-sql">#Idempotency</span>
+            </div>
+          </div>
+          <div class="q-toggle">▾</div>
+        </div>
+        <div class="q-body">
+          <h3>Core Principle</h3>
+          <p>Running the ingestion job N times must produce the same final state as running it once. This requires: a <strong>natural key</strong> from the source, <strong>staging tables</strong> to land raw data, and <strong>upsert / merge semantics</strong> when writing to the canonical table.</p>
+
+          <h3>Architecture Overview</h3>
+          <pre><code class="language-text">Meta Graph API
+    │
+    ▼
+[1] Fetch layer — paginated, cursor-tracked
+    │  Emits: raw JSON rows per lead
+    ▼
+[2] raw.meta_leads_raw — append-only, partitioned by ingestion_ts
+    │  Natural key: lead_id (Meta's globally unique ID)
+    ▼
+[3] staging.meta_leads_stage — ephemeral, cleared per run
+    │  Deduplication on lead_id within the batch
+    ▼
+[4] MERGE into warehouse.leads on lead_id
+    │  INSERT new rows, UPDATE changed fields (e.g., field_data)
+    ▼
+[5] pipeline_runs log — record run_id, account_id, cursor, rows_loaded, status</code></pre>
+
+          <h3>Cursor-Based Incremental Sync</h3>
+          <pre><code class="language-python">def get_leads(form_id: str, token: str, since_cursor: str | None):
+    params = {
+        "access_token": token,
+        "fields": "id,created_time,field_data,ad_id,form_id",
+        "limit": 200,
+    }
+    if since_cursor:
+        params["after"] = since_cursor
+
+    url = f"https://graph.facebook.com/v18.0/{form_id}/leads"
+    while url:
+        resp = requests.get(url, params=params).json()
+        yield from resp.get("data", [])
+        next_cursor = resp.get("paging", {}).get("cursors", {}).get("after")
+        url = resp.get("paging", {}).get("next")
+        params = {}
+    return next_cursor  # persist for next run</code></pre>
+
+          <h3>Upsert Pattern (PostgreSQL / Supabase)</h3>
+          <pre><code class="language-sql">-- Stage raw batch
+INSERT INTO staging.meta_leads_stage (lead_id, form_id, ad_id, created_time, field_data, ingested_at)
+SELECT DISTINCT ON (lead_id)
+       lead_id, form_id, ad_id, created_time, field_data, NOW()
+FROM   staging.meta_leads_ingest_raw
+ORDER  BY lead_id, created_time DESC;
+
+-- Merge into canonical table
+INSERT INTO warehouse.leads (lead_id, form_id, ad_id, created_time, field_data, updated_at)
+SELECT lead_id, form_id, ad_id, created_time, field_data, NOW()
+FROM   staging.meta_leads_stage
+ON CONFLICT (lead_id) DO UPDATE
+  SET field_data  = EXCLUDED.field_data,
+      updated_at  = EXCLUDED.updated_at
+WHERE  warehouse.leads.field_data IS DISTINCT FROM EXCLUDED.field_data;</code></pre>
+
+          <h3>Checkpoint Table</h3>
+          <pre><code class="language-sql">CREATE TABLE pipeline.meta_sync_state (
+    account_id   TEXT PRIMARY KEY,
+    form_id      TEXT NOT NULL,
+    last_cursor  TEXT,
+    last_run_at  TIMESTAMPTZ,
+    last_count   INT,
+    status       TEXT   -- 'success' | 'partial' | 'failed'
+);</code></pre>
+
+          <div class="callout-green callout">
+            <strong>Safety guarantees:</strong> Re-running the same job with the same cursor window produces no duplicates (ON CONFLICT), never deletes data, and the raw layer preserves the original API response for replay at any time.
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="q-card open" id="q4">
+        <div class="q-header" onclick="toggleCard(this)">
+          <div class="q-num">4</div>
+          <div class="q-title-wrap">
+            <div class="q-question">A Meta token is active and includes <code>leads_retrieval</code>, but one ad account still fails with (#100) Requires pages_manage_ads or leads_retrieval permission. What would you check next?</div>
+            <div class="q-tags">
+              <span class="tag tag-meta">#Meta API</span>
+              <span class="tag tag-debug">#Permissions</span>
+            </div>
+          </div>
+          <div class="q-toggle">▾</div>
+        </div>
+        <div class="q-body">
+          <h3>The Error's True Meaning</h3>
+          <p>Meta error <code>#100</code> with this message doesn't always mean the permission is absent from the token — it often means the permission is present but the token's <strong>identity</strong> doesn't have the required <em>relationship</em> with the object being accessed.</p>
+
+          <h3>Checklist</h3>
+          <ol class="step-list">
+            <li><strong>User token vs. Page token:</strong> <code>leads_retrieval</code> on a user token is insufficient. You need a <strong>Page access token</strong> derived from the Page associated with the lead form. Verify with <code>/me/permissions</code> — does it show <code>leads_retrieval: granted</code> AND is it a Page token (<code>/&lt;PAGE_ID&gt;</code>)?</li>
+            <li><strong>Page–Ad Account relationship:</strong> Confirm the ad account in question is actually running ads <em>from</em> the Page whose token you're using. A Business Manager can have multiple pages; the wrong page token will fail silently.</li>
+            <li><strong>Business Manager role:</strong> The user who generated the token must have an <code>ADVERTISER</code> or <code>ADMIN</code> role on the specific ad account, not just on the Business Manager level.</li>
+            <li><strong>System User vs. Human User token:</strong> If using a System User, confirm it's been added to the ad account as an asset <em>and</em> granted access to the page. Check via Business Manager → System Users → Assets.</li>
+            <li><strong>Token debug endpoint:</strong> Call <code>GET /debug_token?input_token=&lt;TOKEN&gt;&amp;access_token=&lt;APP_TOKEN&gt;</code> and inspect <code>granular_scopes</code> — this shows exactly which pages/ad accounts the permission applies to, not just whether the scope exists globally.</li>
+            <li><strong>App review status:</strong> Confirm <code>leads_retrieval</code> has been approved for your app in the Meta Developer Console (not just added to the token scope locally).</li>
+          </ol>
+
+          <div class="callout-yellow callout">
+            <strong>Most common root cause:</strong> The token owner has the permission globally but the ad account belongs to a <em>different Business Manager</em> that the token owner has not been granted access to as an advertiser.
+          </div>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="q-card open" id="q5">
+        <div class="q-header" onclick="toggleCard(this)">
+          <div class="q-num">5</div>
+          <div class="q-title-wrap">
+            <div class="q-question">How would you distinguish between leads that entered through Meta native lead forms and leads that entered through CRM/import or landing-page flows?</div>
+            <div class="q-tags">
+              <span class="tag tag-meta">#Meta API</span>
+              <span class="tag tag-pipeline">#Attribution</span>
+              <span class="tag tag-sql">#Data Modeling</span>
+            </div>
+          </div>
+          <div class="q-toggle">▾</div>
+        </div>
+        <div class="q-body">
+          <h3>Signal 1 — Presence of <code>meta_lead_id</code></h3>
+          <p>Every lead submitted through a Meta native lead form receives a globally unique <code>id</code> from the Leads API. Leads from landing pages or CRM imports will not have this field unless it was explicitly backfilled.</p>
+          <pre><code class="language-sql">SELECT
+    CASE
+        WHEN meta_lead_id IS NOT NULL THEN 'meta_native'
+        WHEN utm_source = 'facebook' AND meta_lead_id IS NULL THEN 'landing_page_meta_traffic'
+        WHEN created_by = 'import' THEN 'crm_import'
+        ELSE 'other'
+    END AS lead_source_type,
+    COUNT(*) AS cnt
+FROM warehouse.contacts
+GROUP BY 1;</code></pre>
+
+          <h3>Signal 2 — <code>form_id</code> / <code>leadgen_form_id</code></h3>
+          <p>Meta native leads always carry a <code>form_id</code> referencing the lead gen form object. Landing-page leads arrive via webhook or pixel with UTM parameters only — they have no <code>form_id</code>.</p>
+
+          <h3>Signal 3 — UTM Parameters &amp; Referrer</h3>
+          <ul>
+            <li>Landing page leads: <code>utm_source=facebook</code>, <code>utm_medium=paid</code>, referrer set to a Facebook URL</li>
+            <li>Meta native leads: no referrer / no UTM (user never leaves Facebook), but have <code>ad_id</code> and <code>campaign_id</code> from the API response</li>
+            <li>CRM imports: missing both UTM and <code>meta_lead_id</code>; often have an <code>import_batch_id</code> or <code>created_by = 'manual'</code></li>
+          </ul>
+
+          <h3>Signal 4 — Timestamp Patterns</h3>
+          <p>CRM bulk imports produce many contacts with identical <code>created_at</code> values (batch timestamp). Native Meta leads and landing-page leads arrive with millisecond-level natural variation.</p>
+
+          <h3>Recommended Schema Column</h3>
+          <pre><code class="language-sql">ALTER TABLE warehouse.leads ADD COLUMN lead_source TEXT
+    GENERATED ALWAYS AS (
+        CASE
+            WHEN meta_lead_id IS NOT NULL AND form_id IS NOT NULL THEN 'meta_native'
+            WHEN utm_source IN ('facebook','instagram') AND meta_lead_id IS NULL THEN 'landing_page'
+            WHEN import_batch_id IS NOT NULL THEN 'crm_import'
+            ELSE 'unknown'
+        END
+    ) STORED;</code></pre>
+        </div>
+      </div>
+
+      <div class="section-label">Pipeline Operations</div>
+
+      <!-- Q6 -->
+      <div class="q-card open" id="q6">
+        <div class="q-header" onclick="toggleCard(this)">
+          <div class="q-num">6</div>
+          <div class="q-title-wrap">
+            <div class="q-question">What monitoring and alerting would you add for a Meta-to-warehouse lead ingestion pipeline?</div>
+            <div class="q-tags">
+              <span class="tag tag-monitor">#Monitoring</span>
+              <span class="tag tag-pipeline">#Alerting</span>
+            </div>
+          </div>
+          <div class="q-toggle">▾</div>
+        </div>
+        <div class="q-body">
+          <h3>Tier 1 — Freshness &amp; Availability</h3>
+          <ul>
+            <li><strong>Last successful run age:</strong> Alert if <code>MAX(last_run_at)</code> in <code>pipeline.meta_sync_state</code> is older than 2× the expected interval.</li>
+            <li><strong>Token expiry monitor:</strong> Query <code>/debug_token</code> daily; alert 7 days before <code>expires_at</code>. Long-lived tokens still expire; System User tokens don't — document which type is in use.</li>
+            <li><strong>Webhook subscription health</strong> (if using real-time leads webhooks): verify subscription is active via <code>/&lt;PAGE_ID&gt;/subscribed_apps</code>.</li>
+          </ul>
+
+          <h3>Tier 2 — Volume Anomaly Detection</h3>
+          <pre><code class="language-sql">-- Rolling 7-day average vs. today's count
+WITH daily AS (
+    SELECT DATE(created_time) AS day, COUNT(*) AS cnt
+    FROM   warehouse.leads
+    WHERE  meta_lead_id IS NOT NULL
+    GROUP BY 1
+),
+avg7 AS (
+    SELECT day, cnt,
+           AVG(cnt) OVER (ORDER BY day ROWS BETWEEN 7 PRECEDING AND 1 PRECEDING) AS rolling_avg
+    FROM daily
+)
+SELECT day, cnt, rolling_avg,
+       ROUND(cnt / NULLIF(rolling_avg, 0) * 100, 1) AS pct_of_avg
+FROM   avg7
+WHERE  day = CURRENT_DATE
+  AND  (cnt < rolling_avg * 0.5 OR cnt > rolling_avg * 3.0);</code></pre>
+          <p>Alert when today's ingest is &lt;50% or &gt;300% of the 7-day rolling average — both are anomalous.</p>
+
+          <h3>Tier 3 — Data Quality</h3>
+          <ul>
+            <li><strong>Null rate on critical fields:</strong> <code>email</code>, <code>phone_number</code>, <code>ad_id</code> — alert if null rate jumps significantly.</li>
+            <li><strong>Duplicate <code>meta_lead_id</code> count:</strong> Should always be zero in the canonical table.</li>
+            <li><strong>Constraint violation rate:</strong> Track rows landing in the dead-letter table per run.</li>
+          </ul>
+
+          <h3>Tier 4 — API Health</h3>
+          <ul>
+            <li><strong>HTTP error rate:</strong> Track 4xx/5xx from Meta Graph API calls; alert on sustained error bursts.</li>
+            <li><strong>Rate limit proximity:</strong> Log <code>X-App-Usage</code> and <code>X-Ad-Account-Usage</code> headers; alert when usage &gt;80%.</li>
+            <li><strong>Reconciliation job:</strong> Daily comparison of Meta Insights <code>leads</code> metric vs. warehouse count per form/campaign — alert when gap &gt;5%.</li>
+          </ul>
+
+          <h3>Alerting Channels</h3>
+          <p>Tier 1 (pipeline down, token expired) → PagerDuty / SMS. Tier 2–3 (anomalies, quality) → Slack channel. Tier 4 (API warnings) → Slack + ticket creation.</p>
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="q-card open" id="q7">
+        <div class="q-header" onclick="toggleCard(this)">
+          <div class="q-num">7</div>
+          <div class="q-title-wrap">
+            <div class="q-question">How would you run a safe production backfill for one affected Meta account?</div>
+            <div class="q-tags">
+              <span class="tag tag-pipeline">#Backfill</span>
+              <span class="tag tag-meta">#Meta API</span>
+              <span class="tag tag-sql">#Production Safety</span>
+            </div>
+          </div>
+          <div class="q-toggle">▾</div>
+        </div>
+        <div class="q-body">
+          <h3>Pre-flight Checks</h3>
+          <ol class="step-list">
+            <li>Snapshot current row count for the affected account: <code>SELECT COUNT(*) FROM warehouse.leads WHERE account_id = '&lt;ID&gt;'</code> — record this as your baseline.</li>
+            <li>Verify the token is valid and has the required permissions (<code>/debug_token</code>).</li>
+            <li>Confirm the backfill date range is within Meta's data retention window (leads are typically available for ~90 days, though some accounts retain longer).</li>
+            <li>Check rate limit headroom — a full account backfill will be expensive in API calls.</li>
+          </ol>
+
+          <h3>Backfill Strategy: Chunked Date Ranges</h3>
+          <pre><code class="language-python">import time
+from datetime import datetime, timedelta
+
+def backfill_account(account_id: str, start_date: str, end_date: str, dry_run=True):
+    """
+    Backfill leads for an account in weekly chunks.
+    dry_run=True prints what would be loaded without writing.
+    """
+    current = datetime.fromisoformat(start_date)
+    end     = datetime.fromisoformat(end_date)
+
+    while current < end:
+        chunk_end = min(current + timedelta(days=7), end)
+        leads = fetch_leads_for_range(account_id, current, chunk_end)
+
+        if dry_run:
+            print(f"[DRY RUN] {current.date()} → {chunk_end.date()}: {len(leads)} leads")
+        else:
+            upsert_to_staging(leads)
+            merge_staging_to_warehouse(account_id)
+            log_checkpoint(account_id, chunk_end, len(leads))
+
+        current = chunk_end
+        time.sleep(1)  # respect rate limits between chunks</code></pre>
+
+          <h3>Write Strategy: Staging + Merge, Never Direct Insert</h3>
+          <pre><code class="language-sql">-- 1. Load chunk into staging (isolated from production table)
+TRUNCATE staging.meta_backfill_stage;
+
+INSERT INTO staging.meta_backfill_stage
+SELECT * FROM staging.meta_backfill_raw_ingest;
+
+-- 2. Upsert into canonical table — idempotent, no duplicates
+INSERT INTO warehouse.leads (lead_id, account_id, form_id, ad_id, created_time, field_data, backfill_run_id)
+SELECT lead_id, account_id, form_id, ad_id, created_time, field_data, :run_id
+FROM   staging.meta_backfill_stage
+ON CONFLICT (lead_id) DO UPDATE
+  SET field_data     = EXCLUDED.field_data,
+      backfill_run_id = EXCLUDED.backfill_run_id
+WHERE  warehouse.leads.field_data IS DISTINCT FROM EXCLUDED.field_data;
+
+-- 3. Verify: count after merge matches expectation
+SELECT COUNT(*) FROM warehouse.leads WHERE backfill_run_id = :run_id;</code></pre>
+
+          <h3>Rollback Plan</h3>
+          <ul>
+            <li>The <code>ON CONFLICT DO UPDATE</code> approach means you can re-run with corrected data — there's no separate rollback needed for the merge.</li>
+            <li>If the backfill introduced corrupt data, filter and delete by <code>backfill_run_id</code>: <code>DELETE FROM warehouse.leads WHERE backfill_run_id = '&lt;run_id&gt;' AND quality_flag = 'bad'</code></li>
+            <li>Optionally wrap the entire merge in a <strong>database transaction</strong> — commit only after post-merge validation passes; roll back otherwise.</li>
+          </ul>
+
+          <div class="callout-green callout">
+            <strong>Safety rule:</strong> Always run with <code>dry_run=True</code> first, validate counts, then flip to <code>dry_run=False</code> and execute one chunk at a time. Never process an entire account in a single API burst.
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label">Supabase &amp; Data Modeling</div>
+
+      <!-- Q8 -->
+      <div class="q-card open" id="q8">
+        <div class="q-header" onclick="toggleCard(this)">
+          <div class="q-num">8</div>
+          <div class="q-title-wrap">
+            <div class="q-question">You need to debug why a lead exists in the CRM contacts table but not in the ad-platform leads table in Supabase. What exact queries and tables would you inspect first, and why?</div>
+            <div class="q-tags">
+              <span class="tag tag-supabase">#Supabase</span>
+              <span class="tag tag-sql">#SQL Debugging</span>
+              <span class="tag tag-debug">#CRM</span>
+            </div>
+          </div>
+          <div class="q-toggle">▾</div>
+        </div>
+        <div class="q-body">
+          <h3>Step 1 — Confirm the Lead Exists in CRM</h3>
+          <pre><code class="language-sql">-- Find the exact record in CRM contacts
+SELECT id, email, phone, meta_lead_id, lead_source, created_at, import_batch_id
+FROM   crm.contacts
+WHERE  email = 'target@example.com'
+   OR  meta_lead_id = '&lt;known_lead_id&gt;'
+LIMIT 5;</code></pre>
+          <p>This establishes the ground truth: does the record have a <code>meta_lead_id</code>? If not, it likely arrived via a non-Meta source (import, landing page) and absence from the ad-platform table is <em>expected</em>.</p>
+
+          <h3>Step 2 — Check the Ad-Platform Leads Table Directly</h3>
+          <pre><code class="language-sql">-- Search by every available identifier
+SELECT *
+FROM   ad_platform.leads
+WHERE  lead_id     = '&lt;meta_lead_id&gt;'
+   OR  email       = 'target@example.com'
+   OR  phone       = '+1xxxxxxxxxx'
+LIMIT 5;</code></pre>
+          <p>If truly missing, move to the ingestion pipeline trail.</p>
+
+          <h3>Step 3 — Inspect the Raw Ingest Layer</h3>
+          <pre><code class="language-sql">-- Was this lead ever received from the API?
+SELECT lead_id, raw_payload, ingested_at, batch_id, status
+FROM   pipeline.meta_leads_raw
+WHERE  lead_id = '&lt;meta_lead_id&gt;'
+ORDER  BY ingested_at DESC;</code></pre>
+          <p>If found here but not in <code>ad_platform.leads</code>, the failure is in the staging→merge step (constraint, transform error, transaction rollback).</p>
+
+          <h3>Step 4 — Check the Dead-Letter / Error Log</h3>
+          <pre><code class="language-sql">SELECT lead_id, error_code, error_message, failed_at, raw_payload
+FROM   pipeline.meta_leads_errors
+WHERE  lead_id = '&lt;meta_lead_id&gt;'
+ORDER  BY failed_at DESC;</code></pre>
+          <p>This confirms whether the record was attempted and rejected (vs. never fetched at all).</p>
+
+          <h3>Step 5 — Pipeline Run Coverage</h3>
+          <pre><code class="language-sql">-- Was the time window covering this lead's created_time ever synced?
+SELECT run_id, account_id, window_start, window_end, rows_fetched, status
+FROM   pipeline.meta_sync_runs
+WHERE  account_id = '&lt;account&gt;'
+  AND  window_start &lt;= '&lt;lead_created_time&gt;'
+  AND  window_end   &gt;= '&lt;lead_created_time&gt;'
+ORDER  BY run_id DESC;</code></pre>
+
+          <div class="callout">
+            <strong>Decision tree:</strong> Not in raw → lead was never fetched (pagination gap, date range miss, token scope). In raw, not in leads → transform/constraint failure (check error log). In leads, not in CRM → CRM sync issue (reverse direction problem).
+          </div>
+        </div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="q-card open" id="q9">
+        <div class="q-header" onclick="toggleCard(this)">
+          <div class="q-num">9</div>
+          <div class="q-title-wrap">
+            <div class="q-question">How would you make a Supabase-backed ingestion pipeline safe for production backfills and reruns?</div>
+            <div class="q-tags">
+              <span class="tag tag-supabase">#Supabase</span>
+              <span class="tag tag-pipeline">#Idempotency</span>
+              <span class="tag tag-sql">#Safety Patterns</span>
+            </div>
+          </div>
+          <div class="q-toggle">▾</div>
+        </div>
+        <div class="q-body">
+          <h3>1 — Unique Constraints as the Safety Net</h3>
+          <pre><code class="language-sql">-- Natural key constraint prevents any duplicates at the DB level
+ALTER TABLE ad_platform.leads
+    ADD CONSTRAINT uq_leads_lead_id UNIQUE (lead_id);
+
+-- Use ON CONFLICT for all inserts — never raw INSERT
+INSERT INTO ad_platform.leads (lead_id, form_id, email, field_data, created_time)
+VALUES (%(lead_id)s, %(form_id)s, %(email)s, %(field_data)s, %(created_time)s)
+ON CONFLICT (lead_id) DO UPDATE
+    SET field_data  = EXCLUDED.field_data,
+        updated_at  = NOW()
+WHERE   ad_platform.leads.field_data IS DISTINCT FROM EXCLUDED.field_data;</code></pre>
+
+          <h3>2 — Run Idempotency Table</h3>
+          <pre><code class="language-sql">CREATE TABLE pipeline.ingestion_runs (
+    run_id          UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+    job_name        TEXT NOT NULL,
+    account_id      TEXT NOT NULL,
+    window_start    TIMESTAMPTZ NOT NULL,
+    window_end      TIMESTAMPTZ NOT NULL,
+    status          TEXT NOT NULL DEFAULT 'running',  -- running|success|failed|partial
+    rows_upserted   INT,
+    rows_errored    INT,
+    error_detail    JSONB,
+    started_at      TIMESTAMPTZ DEFAULT NOW(),
+    finished_at     TIMESTAMPTZ,
+    UNIQUE (job_name, account_id, window_start, window_end)  -- prevent duplicate runs
+);</code></pre>
+
+          <h3>3 — Transactional Staging Merge</h3>
+          <pre><code class="language-sql">-- Wrap staging merge in an explicit transaction
+BEGIN;
+
+-- Lock the run record
+UPDATE pipeline.ingestion_runs SET status = 'running' WHERE run_id = :run_id;
+
+-- Perform the upsert
+INSERT INTO ad_platform.leads (...)
+SELECT ... FROM staging.meta_leads_stage WHERE run_id = :run_id
+ON CONFLICT (lead_id) DO UPDATE SET ...;
+
+-- Mark complete
+UPDATE pipeline.ingestion_runs
+SET status = 'success', rows_upserted = :count, finished_at = NOW()
+WHERE run_id = :run_id;
+
+COMMIT;
+-- If any step fails, ROLLBACK is automatic — no partial writes</code></pre>
+
+          <h3>4 — Audit Columns on Every Table</h3>
+          <pre><code class="language-sql">ALTER TABLE ad_platform.leads ADD COLUMN IF NOT EXISTS ingestion_run_id UUID;
+ALTER TABLE ad_platform.leads ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ DEFAULT NOW();
+ALTER TABLE ad_platform.leads ADD COLUMN IF NOT EXISTS data_source TEXT;
+
+-- Enables: "show me everything loaded by backfill run XYZ"
+-- Enables: rollback by run_id if corruption is detected</code></pre>
+
+          <h3>5 — Row-Level Re-entrancy Guard</h3>
+          <p>For Supabase real-time webhooks (e.g. Facebook webhooks forwarded via Edge Functions), add an <strong>event deduplication table</strong>:</p>
+          <pre><code class="language-sql">CREATE TABLE pipeline.processed_events (
+    event_id   TEXT PRIMARY KEY,   -- Meta webhook's unique event ID
+    processed_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- In the Edge Function: skip processing if event_id already in table
+INSERT INTO pipeline.processed_events (event_id)
+VALUES (:event_id)
+ON CONFLICT DO NOTHING
+RETURNING event_id;
+-- If RETURNING returns nothing → already processed → skip</code></pre>
+        </div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="q-card open" id="q10">
+        <div class="q-header" onclick="toggleCard(this)">
+          <div class="q-num">10</div>
+          <div class="q-title-wrap">
+            <div class="q-question">A Supabase insert is failing with a constraint on a canonical identity key. How would you determine whether the problem is bad source data, missing application-side normalization, a trigger issue, or a schema migration mismatch?</div>
+            <div class="q-tags">
+              <span class="tag tag-supabase">#Supabase</span>
+              <span class="tag tag-debug">#Constraints</span>
+              <span class="tag tag-sql">#Schema</span>
+            </div>
+          </div>
+          <div class="q-toggle">▾</div>
+        </div>
+        <div class="q-body">
+          <h3>Step 1 — Understand What Constraint Is Failing</h3>
+          <pre><code class="language-sql">-- Identify the exact constraint and the columns it covers
+SELECT conname, contype, pg_get_constraintdef(oid) AS definition
+FROM   pg_constraint
+WHERE  conrelid = 'ad_platform.leads'::regclass
+  AND  contype IN ('p', 'u');  -- p=primary key, u=unique</code></pre>
+          <p>Then look at what value is actually conflicting:</p>
+          <pre><code class="language-sql">-- Find existing row that blocks the insert
+SELECT *
+FROM   ad_platform.leads
+WHERE  canonical_id = :failing_canonical_id;</code></pre>
+
+          <h3>Step 2 — Test for Bad Source Data</h3>
+          <p>Does the incoming record have a <code>canonical_id</code> that <em>already legitimately exists</em> in the table, or is the ID being generated incorrectly from different inputs?</p>
+          <pre><code class="language-sql">-- Check if canonical_id generation is deterministic
+-- Example: canonical_id = MD5(lower(trim(email)) || phone_e164)
+SELECT
+    email,
+    phone,
+    MD5(lower(trim(email)) || phone_normalized) AS expected_id,
+    canonical_id AS stored_id,
+    expected_id = stored_id AS matches
+FROM   staging.meta_leads_stage
+WHERE  canonical_id = :failing_id;</code></pre>
+          <p>If <code>matches = false</code> → the application-side normalization is computing a different hash for the same logical identity (e.g., phone format inconsistency: <code>+1-555-0100</code> vs <code>15550100</code>).</p>
+
+          <h3>Step 3 — Check for Trigger Side Effects</h3>
+          <pre><code class="language-sql">-- List all triggers on the table
+SELECT trigger_name, event_manipulation, action_timing, action_statement
+FROM   information_schema.triggers
+WHERE  event_object_table = 'leads'
+  AND  event_object_schema = 'ad_platform'
+ORDER  BY action_timing, event_manipulation;</code></pre>
+          <p>A <code>BEFORE INSERT</code> trigger that <em>modifies</em> the <code>canonical_id</code> value (e.g., applying its own normalization) could produce a different key than what the application computed, causing a collision with an existing row that the application didn't anticipate.</p>
+          <p>Test by temporarily disabling the trigger in a dev environment and re-running the insert to see if the constraint still fires.</p>
+
+          <h3>Step 4 — Check for Schema Migration Mismatch</h3>
+          <pre><code class="language-sql">-- Confirm the column type and any generated column expressions
+SELECT column_name, data_type, column_default, is_generated, generation_expression
+FROM   information_schema.columns
+WHERE  table_schema = 'ad_platform'
+  AND  table_name   = 'leads'
+  AND  column_name  = 'canonical_id';
+
+-- Check migration history (if using a migration tool like Flyway/Liquibase/dbmate)
+SELECT version, description, installed_on, success
+FROM   schema_version
+ORDER  BY installed_rank DESC
+LIMIT  10;</code></pre>
+          <p>A migration that changed <code>canonical_id</code> from a <em>computed</em> column to an <em>application-supplied</em> column (or vice versa) would cause the application code and the DB schema to disagree on who owns the value.</p>
+
+          <h3>Decision Matrix</h3>
+          <table style="width:100%;border-collapse:collapse;font-size:13.5px;color:var(--text-muted);margin-top:8px;">
+            <thead>
+              <tr style="border-bottom:1px solid var(--border);">
+                <th style="text-align:left;padding:8px 12px;color:var(--text);font-weight:600;">Symptom</th>
+                <th style="text-align:left;padding:8px 12px;color:var(--text);font-weight:600;">Root Cause</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:8px 12px;">Same email/phone submitting twice from Meta</td>
+                <td style="padding:8px 12px;">Bad source data — expected, use <code>ON CONFLICT DO UPDATE</code></td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:8px 12px;">Different inputs hash to same canonical_id</td>
+                <td style="padding:8px 12px;">Normalization bug (phone format, case)</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:8px 12px;">Insert succeeds in dev, fails in prod</td>
+                <td style="padding:8px 12px;">Migration mismatch (prod schema ≠ dev schema)</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 12px;">canonical_id value changes between app code and DB error log</td>
+                <td style="padding:8px 12px;">BEFORE INSERT trigger mutating the value</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </main>
+</div>
+
+<script>
+  // Toggle accordion
+  function toggleCard(header) {
+    const card = header.closest('.q-card');
+    card.classList.toggle('open');
+  }
+
+  // Highlight.js init
+  document.addEventListener('DOMContentLoaded', () => {
+    hljs.highlightAll();
+
+    // Sidebar active link on scroll
+    const sections = document.querySelectorAll('.q-card[id]');
+    const links = document.querySelectorAll('.sidebar-nav a');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          links.forEach(l => l.classList.remove('active'));
+          const active = document.querySelector(`.sidebar-nav a[href="#${entry.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { threshold: 0.25 });
+
+    sections.forEach(s => observer.observe(s));
+  });
+</script>
+</body>
+</html>
