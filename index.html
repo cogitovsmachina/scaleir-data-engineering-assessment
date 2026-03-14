@@ -41,17 +41,13 @@
     }
 
     /* ── LAYOUT ── */
-    .layout {
-      display: flex;
-      min-height: 100vh;
-    }
+    .layout { display: flex; min-height: 100vh; }
 
     /* ── SIDEBAR ── */
     .sidebar {
       width: var(--sidebar-w);
       position: fixed;
-      top: 0;
-      left: 0;
+      top: 0; left: 0;
       height: 100vh;
       background: var(--surface);
       border-right: 1px solid var(--border);
@@ -62,266 +58,142 @@
     }
 
     .sidebar-logo {
-      padding: 24px 20px 16px;
+      padding: 24px 20px 20px;
       border-bottom: 1px solid var(--border);
     }
-
     .sidebar-logo .role {
       font-size: 11px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 1.2px;
+      letter-spacing: 1.5px;
       color: var(--accent2);
       margin-bottom: 4px;
     }
-
     .sidebar-logo h2 {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 600;
       color: var(--text);
+      line-height: 1.4;
     }
 
-    .sidebar-nav {
-      padding: 16px 12px;
-      flex: 1;
-    }
-
+    .sidebar-nav { padding: 12px 12px 24px; flex: 1; }
     .sidebar-nav a {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 9px 10px;
-      border-radius: 8px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 12.5px;
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 13px;
-      font-weight: 400;
-      transition: all 0.15s;
+      transition: background 0.15s, color 0.15s;
       margin-bottom: 2px;
+      line-height: 1.4;
     }
-
-    .sidebar-nav a:hover,
-    .sidebar-nav a.active {
-      background: var(--accent-glow);
-      color: var(--accent2);
+    .sidebar-nav a:hover { background: var(--surface2); color: var(--text); }
+    .sidebar-nav a.active { background: var(--accent-glow); color: var(--accent2); }
+    .sidebar-nav .num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 5px; font-size: 10px; font-weight: 700;
+      color: var(--text-dim); flex-shrink: 0;
     }
-
-    .sidebar-nav a .num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 22px;
-      height: 22px;
-      background: var(--surface2);
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-dim);
-      flex-shrink: 0;
-    }
-
-    .sidebar-nav a.active .num,
-    .sidebar-nav a:hover .num {
-      background: var(--accent);
-      color: #fff;
-    }
+    .sidebar-nav a.active .num { background: var(--accent); border-color: var(--accent); color: #fff; }
 
     /* ── MAIN ── */
-    .main {
-      margin-left: var(--sidebar-w);
-      flex: 1;
-      max-width: 100%;
-    }
+    .main { margin-left: var(--sidebar-w); flex: 1; min-width: 0; }
 
     /* ── HERO ── */
     .hero {
-      background: linear-gradient(135deg, #0f1117 0%, #1a1d27 50%, #1e1f3a 100%);
+      padding: 52px 48px 40px;
+      background: linear-gradient(135deg, var(--surface) 0%, var(--bg) 100%);
       border-bottom: 1px solid var(--border);
-      padding: 64px 60px 52px;
-      position: relative;
-      overflow: hidden;
     }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -80px; right: -80px;
-      width: 400px; height: 400px;
-      background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
     .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--accent-glow);
-      border: 1px solid rgba(99,102,241,0.3);
-      border-radius: 100px;
-      padding: 5px 14px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--accent2);
-      margin-bottom: 20px;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent-glow); border: 1px solid var(--accent);
+      border-radius: 20px; padding: 5px 14px;
+      font-size: 12px; font-weight: 600; color: var(--accent2);
+      margin-bottom: 18px;
     }
-
-    .hero h1 {
-      font-size: 36px;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.25;
-      margin-bottom: 12px;
-    }
-
+    .hero h1 { font-size: 34px; font-weight: 700; line-height: 1.25; margin-bottom: 12px; }
     .hero h1 span { color: var(--accent2); }
-
-    .hero p {
-      color: var(--text-muted);
-      font-size: 16px;
-      max-width: 600px;
-      margin-bottom: 28px;
-    }
-
-    .hero-stats {
-      display: flex;
-      gap: 32px;
-    }
-
-    .hero-stat { text-align: left; }
-    .hero-stat .val {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--accent2);
-    }
-    .hero-stat .label {
-      font-size: 12px;
-      color: var(--text-dim);
-      font-weight: 500;
-    }
+    .hero > p { color: var(--text-muted); font-size: 15px; max-width: 600px; margin-bottom: 28px; }
+    .hero-stats { display: flex; gap: 32px; flex-wrap: wrap; }
+    .hero-stat .val { font-size: 22px; font-weight: 700; color: var(--accent2); }
+    .hero-stat .label { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
 
     /* ── CONTENT ── */
-    .content {
-      padding: 48px 60px 80px;
-      max-width: 880px;
-    }
+    .content { padding: 40px 48px 80px; max-width: 900px; }
 
-    /* ── QUESTION CARD ── */
+    /* ── QUESTION CARDS ── */
     .q-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      margin-bottom: 32px;
+      margin-bottom: 16px;
       overflow: hidden;
-      transition: border-color 0.2s;
     }
-
-    .q-card:hover { border-color: rgba(99,102,241,0.4); }
 
     .q-header {
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-      padding: 24px 28px 20px;
-      border-bottom: 1px solid var(--border);
+      display: flex; align-items: flex-start; gap: 16px;
+      padding: 20px 24px 16px;
       cursor: pointer;
-      user-select: none;
+      transition: background 0.15s;
     }
+    .q-header:hover { background: var(--surface2); }
 
     .q-num {
-      flex-shrink: 0;
-      width: 36px;
-      height: 36px;
-      background: var(--accent);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      font-weight: 700;
-      color: #fff;
-      margin-top: 1px;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; flex-shrink: 0;
+      background: var(--accent); border-radius: 8px;
+      font-size: 13px; font-weight: 700; color: #fff;
+      margin-top: 2px;
     }
 
     .q-title-wrap { flex: 1; }
-
-    .q-question {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.5;
-      margin-bottom: 8px;
-    }
-
-    .q-tags { display: flex; gap: 6px; flex-wrap: wrap; }
-
+    .q-question { font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.5; margin-bottom: 8px; }
+    .q-tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag {
-      font-size: 11px;
-      font-weight: 500;
-      padding: 3px 9px;
-      border-radius: 100px;
-      letter-spacing: 0.3px;
+      font-size: 11px; font-weight: 600;
+      padding: 3px 9px; border-radius: 20px;
+      border: 1px solid transparent;
     }
+    .tag-meta    { background: rgba(99,102,241,0.12); border-color: rgba(99,102,241,0.3); color: #a5b4fc; }
+    .tag-debug   { background: rgba(239,68,68,0.1);   border-color: rgba(239,68,68,0.3);  color: #fca5a5; }
+    .tag-pipeline{ background: rgba(16,185,129,0.1);  border-color: rgba(16,185,129,0.3); color: #6ee7b7; }
+    .tag-sql     { background: rgba(59,130,246,0.1);  border-color: rgba(59,130,246,0.3); color: #93c5fd; }
+    .tag-monitor { background: rgba(245,158,11,0.1);  border-color: rgba(245,158,11,0.3); color: #fcd34d; }
+    .tag-supabase{ background: rgba(52,211,153,0.1);  border-color: rgba(52,211,153,0.3); color: #6ee7b7; }
 
-    .tag-meta    { background: rgba(59,130,246,0.15); color: #60a5fa; }
-    .tag-sql     { background: rgba(16,185,129,0.15); color: #34d399; }
-    .tag-supabase{ background: rgba(245,158,11,0.15); color: #fbbf24; }
-    .tag-pipeline{ background: rgba(99,102,241,0.15); color: #a5b4fc; }
-    .tag-monitor { background: rgba(239,68,68,0.15);  color: #f87171; }
-    .tag-debug   { background: rgba(168,85,247,0.15); color: #c084fc; }
-
-    .q-toggle {
-      color: var(--text-dim);
-      font-size: 18px;
-      padding: 4px;
-      transition: transform 0.2s;
-    }
-
+    .q-toggle { color: var(--text-dim); font-size: 18px; margin-top: 4px; transition: transform 0.2s; }
     .q-card.open .q-toggle { transform: rotate(180deg); }
 
     .q-body {
-      padding: 28px 28px 28px 28px;
+      padding: 0 24px 24px;
       display: none;
+      border-top: 1px solid var(--border);
     }
+    .q-card.open .q-body { display: block; padding-top: 20px; }
 
-    .q-card.open .q-body { display: block; }
-
-    /* ── ANSWER CONTENT ── */
     .q-body h3 {
-      font-size: 13px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--accent2);
-      margin: 24px 0 10px;
+      font-size: 13px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.8px;
+      color: var(--accent2); margin: 20px 0 8px;
     }
-
     .q-body h3:first-child { margin-top: 0; }
 
-    .q-body p {
-      color: var(--text-muted);
-      margin-bottom: 12px;
-      font-size: 14.5px;
-    }
-
-    .q-body ul, .q-body ol {
-      color: var(--text-muted);
-      padding-left: 20px;
-      margin-bottom: 14px;
-      font-size: 14.5px;
-    }
-
+    .q-body p { color: var(--text-muted); margin-bottom: 12px; font-size: 14.5px; }
+    .q-body ul, .q-body ol { color: var(--text-muted); padding-left: 20px; margin-bottom: 14px; font-size: 14.5px; }
     .q-body li { margin-bottom: 6px; line-height: 1.65; }
-
     .q-body strong { color: var(--text); font-weight: 600; }
 
     .q-body code:not(.hljs) {
       font-family: 'JetBrains Mono', monospace;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      padding: 2px 6px;
-      border-radius: 5px;
-      font-size: 12.5px;
-      color: #fbbf24;
+      background: var(--surface2); border: 1px solid var(--border);
+      padding: 2px 6px; border-radius: 5px;
+      font-size: 12.5px; color: #fbbf24;
     }
 
     .q-body pre {
@@ -333,7 +205,6 @@
       margin: 14px 0 18px;
       font-size: 13px;
     }
-
     .q-body pre code {
       font-family: 'JetBrains Mono', monospace !important;
       font-size: 13px !important;
@@ -343,72 +214,139 @@
       color: inherit !important;
     }
 
-    .callout {
-      background: var(--accent-glow);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 8px 8px 0;
-      padding: 12px 16px;
-      margin: 14px 0;
-      font-size: 14px;
+    /* ── LANGUAGE TABS ── */
+    .lang-tabs { margin: 14px 0 18px; }
+    .lang-tab-buttons { display: flex; gap: 4px; }
+    .lang-tab-btn {
+      padding: 6px 14px;
+      border-radius: 6px 6px 0 0;
+      border: 1px solid var(--border);
+      border-bottom: none;
+      background: var(--surface2);
       color: var(--text-muted);
+      cursor: pointer;
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+    }
+    .lang-tab-btn:hover { color: var(--text); }
+    .lang-tab-btn.active { background: #1e2030; color: var(--accent2); border-color: var(--border); }
+    .lang-tab-pane { display: none; }
+    .lang-tab-pane.active { display: block; }
+    .lang-tab-pane pre {
+      margin-top: 0 !important;
+      border-radius: 0 6px 6px 6px !important;
     }
 
+    /* ── CALLOUTS ── */
+    .callout {
+      background: var(--accent-glow); border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0; padding: 12px 16px;
+      margin: 14px 0; font-size: 14px; color: var(--text-muted);
+    }
     .callout strong { color: var(--accent2); }
-
-    .callout-green {
-      background: rgba(16,185,129,0.1);
-      border-left-color: var(--green);
-    }
+    .callout-green { background: rgba(16,185,129,0.1); border-left-color: var(--green); }
     .callout-green strong { color: #34d399; }
-
-    .callout-yellow {
-      background: rgba(245,158,11,0.1);
-      border-left-color: var(--yellow);
-    }
+    .callout-yellow { background: rgba(245,158,11,0.1); border-left-color: var(--yellow); }
     .callout-yellow strong { color: #fbbf24; }
 
     .step-list { list-style: none; padding: 0; counter-reset: steps; }
     .step-list li {
       counter-increment: steps;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      margin-bottom: 10px;
+      display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px;
     }
     .step-list li::before {
       content: counter(steps);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 22px;
-      height: 22px;
-      background: var(--accent);
-      color: #fff;
-      border-radius: 50%;
-      font-size: 11px;
-      font-weight: 700;
-      flex-shrink: 0;
-      margin-top: 2px;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px;
+      background: var(--accent); color: #fff;
+      border-radius: 50%; font-size: 11px; font-weight: 700;
+      flex-shrink: 0; margin-top: 2px;
     }
+
+    /* ── LITERATURE ── */
+    .literature {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .literature h4 {
+      font-size: 10.5px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1.2px;
+      color: var(--text-dim); margin-bottom: 8px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .literature h4::before { content: '📖'; font-size: 12px; }
+    .literature ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    .literature li { margin: 0; }
+    .literature a {
+      display: inline-flex; align-items: center; gap: 5px;
+      color: var(--accent2); text-decoration: none;
+      font-size: 12px; font-weight: 500;
+      background: rgba(99,102,241,0.08);
+      border: 1px solid rgba(99,102,241,0.25);
+      border-radius: 20px; padding: 3px 10px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .literature a:hover { background: rgba(99,102,241,0.18); border-color: var(--accent); }
+    .literature a::before { content: '↗'; font-size: 10px; opacity: 0.7; }
 
     /* ── SECTION DIVIDER ── */
     .section-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--text-dim);
-      margin: 48px 0 20px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1.5px;
+      color: var(--text-dim); margin: 48px 0 20px;
+      display: flex; align-items: center; gap: 12px;
     }
-    .section-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* ── THANKS SECTION ── */
+    .thanks-section {
+      margin-top: 56px;
+      padding: 40px 36px;
+      background: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(16,185,129,0.05) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      text-align: center;
     }
+    .thanks-section h2 {
+      font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 8px;
+    }
+    .thanks-section > p {
+      color: var(--text-muted); font-size: 14px; margin-bottom: 32px;
+    }
+    .thanks-cards {
+      display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+    }
+    .thanks-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 28px;
+      width: 220px;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .thanks-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .thanks-avatar {
+      width: 52px; height: 52px;
+      background: var(--accent-glow); border: 2px solid var(--accent);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 700; color: var(--accent2);
+      margin: 0 auto 12px;
+    }
+    .thanks-name { font-size: 14.5px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+    .thanks-company { font-size: 12px; color: var(--text-dim); margin-bottom: 14px; }
+    .thanks-linkedin {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #0a66c2; color: #fff;
+      text-decoration: none; border-radius: 6px;
+      padding: 6px 14px; font-size: 12px; font-weight: 600;
+      transition: background 0.15s;
+    }
+    .thanks-linkedin:hover { background: #0856a0; }
+    .thanks-linkedin svg { flex-shrink: 0; }
 
     /* ── MOBILE ── */
     @media (max-width: 900px) {
@@ -420,6 +358,7 @@
       .content { padding: 32px 24px 60px; }
       .q-header { padding: 18px 20px 14px; }
       .q-body { padding: 20px 20px; }
+      .thanks-cards { flex-direction: column; align-items: center; }
     }
 
     /* Scrollbar */
@@ -444,11 +383,12 @@
       <a href="#q3"><span class="num">3</span> Idempotent Ingestion Design</a>
       <a href="#q4"><span class="num">4</span> Token Permission Error</a>
       <a href="#q5"><span class="num">5</span> Lead Source Attribution</a>
-      <a href="#q6"><span class="num">6</span> Monitoring & Alerting</a>
+      <a href="#q6"><span class="num">6</span> Monitoring &amp; Alerting</a>
       <a href="#q7"><span class="num">7</span> Safe Production Backfill</a>
       <a href="#q8"><span class="num">8</span> Supabase Debug: CRM vs. Ad Table</a>
       <a href="#q9"><span class="num">9</span> Supabase Pipeline Safety</a>
       <a href="#q10"><span class="num">10</span> Canonical Key Constraint Failure</a>
+      <a href="#thanks"><span class="num">✦</span> Acknowledgements</a>
     </nav>
   </aside>
 
@@ -466,7 +406,8 @@
       <div class="hero-stats">
         <div class="hero-stat"><div class="val">10</div><div class="label">Questions</div></div>
         <div class="hero-stat"><div class="val">4</div><div class="label">Domains</div></div>
-        <div class="hero-stat"><div class="val">SQL</div><div class="label">Queries Included</div></div>
+        <div class="hero-stat"><div class="val">SQL · Python</div><div class="label">Code Samples</div></div>
+        <div class="hero-stat"><div class="val">JS / TS</div><div class="label">Syntax Variants</div></div>
       </div>
     </header>
 
@@ -507,7 +448,14 @@
 
           <h3>Step 3 — Validate Meta API Pagination</h3>
           <p>The most common silent failure: the ingestion code reads page 1 but never follows <code>paging.cursors.after</code> until the full list is consumed.</p>
-          <pre><code class="language-python"># Minimal pagination probe — confirm all pages are consumed
+
+          <div class="lang-tabs">
+            <div class="lang-tab-buttons">
+              <button class="lang-tab-btn active" onclick="switchTab(this, 'q1-python')">Python</button>
+              <button class="lang-tab-btn" onclick="switchTab(this, 'q1-ts')">TypeScript</button>
+            </div>
+            <div class="lang-tab-pane active" id="q1-python">
+              <pre><code class="language-python"># Minimal pagination probe — confirm all pages are consumed
 import requests
 
 url = f"https://graph.facebook.com/v18.0/{AD_ACCOUNT_ID}/leads"
@@ -521,6 +469,28 @@ while url:
     params = {}  # next URL already includes params
 
 print(f"Total leads via API: {total}")  # should match Meta dashboard</code></pre>
+            </div>
+            <div class="lang-tab-pane" id="q1-ts">
+              <pre><code class="language-typescript">// Minimal pagination probe — confirm all pages are consumed
+async function countLeads(adAccountId: string, token: string): Promise<number> {
+  let url: string | null =
+    `https://graph.facebook.com/v18.0/${adAccountId}/leads`;
+  let params = new URLSearchParams({ access_token: token, limit: "100", fields: "id,created_time" });
+  let total = 0;
+
+  while (url) {
+    const res = await fetch(`${url}?${params}`);
+    const data = await res.json();
+    total += (data.data ?? []).length;
+    url = data.paging?.next ?? null;
+    params = new URLSearchParams(); // next URL already includes params
+  }
+
+  console.log(`Total leads via API: ${total}`); // should match Meta dashboard
+  return total;
+}</code></pre>
+            </div>
+          </div>
 
           <h3>Step 4 — Diff Lead IDs Between Systems</h3>
           <pre><code class="language-sql">-- Leads in Meta API result set not present in warehouse
@@ -543,6 +513,16 @@ HAVING COUNT(*) > 1;</code></pre>
 
           <div class="callout-yellow callout">
             <strong>Root causes ranked by frequency:</strong> (1) Pagination bug, (2) Date-range mismatch, (3) Deduplication removing valid records, (4) Token scope doesn't cover all ad accounts, (5) API data retention / GDPR deletion reducing history.
+          </div>
+
+          <div class="literature">
+            <h4>Further Reading</h4>
+            <ul>
+              <li><a href="https://developers.facebook.com/docs/graph-api/results" target="_blank" rel="noopener">Meta Graph API — Pagination &amp; Cursors</a></li>
+              <li><a href="https://developers.facebook.com/docs/marketing-api/guides/lead-ads/retrieval" target="_blank" rel="noopener">Meta Lead Ads — Retrieval Guide</a></li>
+              <li><a href="https://developers.facebook.com/docs/graph-api/overview/rate-limiting" target="_blank" rel="noopener">Meta API — Rate Limiting</a></li>
+              <li><a href="https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/" target="_blank" rel="noopener">Designing Data-Intensive Applications — Kleppmann</a></li>
+            </ul>
           </div>
         </div>
       </div>
@@ -580,6 +560,16 @@ HAVING COUNT(*) > 1;</code></pre>
 
           <div class="callout">
             <strong>Key takeaway:</strong> Always query leads at the <code>/&lt;FORM_ID&gt;/leads</code> level using a Page access token to get reliable results. Cross-validate counts against Insights only after normalizing for timezone, GDPR deletions, and deduplication.
+          </div>
+
+          <div class="literature">
+            <h4>Further Reading</h4>
+            <ul>
+              <li><a href="https://developers.facebook.com/docs/marketing-api/insights" target="_blank" rel="noopener">Meta Marketing API — Insights Reference</a></li>
+              <li><a href="https://developers.facebook.com/docs/marketing-api/guides/lead-ads" target="_blank" rel="noopener">Meta Lead Ads — Overview</a></li>
+              <li><a href="https://developers.facebook.com/docs/facebook-login/guides/access-tokens" target="_blank" rel="noopener">Meta Access Tokens — Types &amp; Usage</a></li>
+              <li><a href="https://developers.facebook.com/docs/marketing-api/reference/lead-gen-form" target="_blank" rel="noopener">Lead Gen Form — API Reference</a></li>
+            </ul>
           </div>
         </div>
       </div>
@@ -621,7 +611,14 @@ HAVING COUNT(*) > 1;</code></pre>
 [5] pipeline_runs log — record run_id, account_id, cursor, rows_loaded, status</code></pre>
 
           <h3>Cursor-Based Incremental Sync</h3>
-          <pre><code class="language-python">def get_leads(form_id: str, token: str, since_cursor: str | None):
+
+          <div class="lang-tabs">
+            <div class="lang-tab-buttons">
+              <button class="lang-tab-btn active" onclick="switchTab(this, 'q3-python')">Python</button>
+              <button class="lang-tab-btn" onclick="switchTab(this, 'q3-ts')">TypeScript</button>
+            </div>
+            <div class="lang-tab-pane active" id="q3-python">
+              <pre><code class="language-python">def get_leads(form_id: str, token: str, since_cursor: str | None):
     params = {
         "access_token": token,
         "fields": "id,created_time,field_data,ad_id,form_id",
@@ -631,6 +628,7 @@ HAVING COUNT(*) > 1;</code></pre>
         params["after"] = since_cursor
 
     url = f"https://graph.facebook.com/v18.0/{form_id}/leads"
+    next_cursor = None
     while url:
         resp = requests.get(url, params=params).json()
         yield from resp.get("data", [])
@@ -638,6 +636,35 @@ HAVING COUNT(*) > 1;</code></pre>
         url = resp.get("paging", {}).get("next")
         params = {}
     return next_cursor  # persist for next run</code></pre>
+            </div>
+            <div class="lang-tab-pane" id="q3-ts">
+              <pre><code class="language-typescript">async function* getLeads(
+  formId: string,
+  token: string,
+  sinceCursor?: string
+): AsyncGenerator<Lead, string | undefined, unknown> {
+  const params: Record<string, string> = {
+    access_token: token,
+    fields: "id,created_time,field_data,ad_id,form_id",
+    limit: "200",
+  };
+  if (sinceCursor) params.after = sinceCursor;
+
+  let url: string | null = `https://graph.facebook.com/v18.0/${formId}/leads`;
+  let nextCursor: string | undefined;
+
+  while (url) {
+    const res = await fetch(`${url}?${new URLSearchParams(params)}`);
+    const resp = await res.json();
+    yield* (resp.data ?? []);
+    nextCursor = resp.paging?.cursors?.after;
+    url = resp.paging?.next ?? null;
+    Object.keys(params).forEach((k) => delete params[k]);
+  }
+  return nextCursor; // persist for next run
+}</code></pre>
+            </div>
+          </div>
 
           <h3>Upsert Pattern (PostgreSQL / Supabase)</h3>
           <pre><code class="language-sql">-- Stage raw batch
@@ -668,6 +695,16 @@ WHERE  warehouse.leads.field_data IS DISTINCT FROM EXCLUDED.field_data;</code></
 
           <div class="callout-green callout">
             <strong>Safety guarantees:</strong> Re-running the same job with the same cursor window produces no duplicates (ON CONFLICT), never deletes data, and the raw layer preserves the original API response for replay at any time.
+          </div>
+
+          <div class="literature">
+            <h4>Further Reading</h4>
+            <ul>
+              <li><a href="https://martinfowler.com/articles/patterns-of-distributed-systems/idempotent-receiver.html" target="_blank" rel="noopener">Idempotent Receiver — Martin Fowler</a></li>
+              <li><a href="https://www.postgresql.org/docs/current/sql-insert.html" target="_blank" rel="noopener">PostgreSQL — INSERT ON CONFLICT (Upsert)</a></li>
+              <li><a href="https://developers.facebook.com/docs/marketing-api/guides/lead-ads/retrieval" target="_blank" rel="noopener">Meta Lead Ads — Retrieval &amp; Cursors</a></li>
+              <li><a href="https://docs.getdbt.com/docs/build/incremental-models" target="_blank" rel="noopener">dbt — Incremental Models</a></li>
+            </ul>
           </div>
         </div>
       </div>
@@ -701,6 +738,16 @@ WHERE  warehouse.leads.field_data IS DISTINCT FROM EXCLUDED.field_data;</code></
 
           <div class="callout-yellow callout">
             <strong>Most common root cause:</strong> The token owner has the permission globally but the ad account belongs to a <em>different Business Manager</em> that the token owner has not been granted access to as an advertiser.
+          </div>
+
+          <div class="literature">
+            <h4>Further Reading</h4>
+            <ul>
+              <li><a href="https://developers.facebook.com/docs/permissions" target="_blank" rel="noopener">Meta Permissions Reference</a></li>
+              <li><a href="https://developers.facebook.com/tools/debug/accesstoken/" target="_blank" rel="noopener">Meta Access Token Debugger Tool</a></li>
+              <li><a href="https://developers.facebook.com/docs/marketing-api/access" target="_blank" rel="noopener">Meta Marketing API — Access &amp; Auth</a></li>
+              <li><a href="https://developers.facebook.com/docs/marketing-api/system-user" target="_blank" rel="noopener">Meta System User Tokens</a></li>
+            </ul>
           </div>
         </div>
       </div>
@@ -756,6 +803,16 @@ GROUP BY 1;</code></pre>
             ELSE 'unknown'
         END
     ) STORED;</code></pre>
+
+          <div class="literature">
+            <h4>Further Reading</h4>
+            <ul>
+              <li><a href="https://developers.facebook.com/docs/marketing-api/guides/lead-ads" target="_blank" rel="noopener">Meta Lead Ads — Native Forms Guide</a></li>
+              <li><a href="https://support.google.com/analytics/answer/1033863" target="_blank" rel="noopener">UTM Parameters — Google Analytics Help</a></li>
+              <li><a href="https://www.postgresql.org/docs/current/ddl-generated-columns.html" target="_blank" rel="noopener">PostgreSQL — Generated Columns</a></li>
+              <li><a href="https://segment.com/docs/connections/sources/catalog/libraries/website/javascript/" target="_blank" rel="noopener">Segment Analytics.js — Event Attribution</a></li>
+            </ul>
+          </div>
         </div>
       </div>
 
@@ -818,6 +875,16 @@ WHERE  day = CURRENT_DATE
 
           <h3>Alerting Channels</h3>
           <p>Tier 1 (pipeline down, token expired) → PagerDuty / SMS. Tier 2–3 (anomalies, quality) → Slack channel. Tier 4 (API warnings) → Slack + ticket creation.</p>
+
+          <div class="literature">
+            <h4>Further Reading</h4>
+            <ul>
+              <li><a href="https://www.montecarlodata.com/blog-data-observability/" target="_blank" rel="noopener">Data Observability — Monte Carlo</a></li>
+              <li><a href="https://developers.facebook.com/docs/graph-api/overview/rate-limiting" target="_blank" rel="noopener">Meta API — Rate Limiting Headers</a></li>
+              <li><a href="https://docs.getdbt.com/docs/deploy/source-freshness" target="_blank" rel="noopener">dbt — Source Freshness Monitoring</a></li>
+              <li><a href="https://greatexpectations.io/blog/what-is-data-quality-monitoring" target="_blank" rel="noopener">Great Expectations — Data Quality Monitoring</a></li>
+            </ul>
+          </div>
         </div>
       </div>
 
@@ -845,7 +912,14 @@ WHERE  day = CURRENT_DATE
           </ol>
 
           <h3>Backfill Strategy: Chunked Date Ranges</h3>
-          <pre><code class="language-python">import time
+
+          <div class="lang-tabs">
+            <div class="lang-tab-buttons">
+              <button class="lang-tab-btn active" onclick="switchTab(this, 'q7-python')">Python</button>
+              <button class="lang-tab-btn" onclick="switchTab(this, 'q7-ts')">TypeScript</button>
+            </div>
+            <div class="lang-tab-pane active" id="q7-python">
+              <pre><code class="language-python">import time
 from datetime import datetime, timedelta
 
 def backfill_account(account_id: str, start_date: str, end_date: str, dry_run=True):
@@ -869,6 +943,40 @@ def backfill_account(account_id: str, start_date: str, end_date: str, dry_run=Tr
 
         current = chunk_end
         time.sleep(1)  # respect rate limits between chunks</code></pre>
+            </div>
+            <div class="lang-tab-pane" id="q7-ts">
+              <pre><code class="language-typescript">async function backfillAccount(
+  accountId: string,
+  startDate: string,
+  endDate: string,
+  dryRun = true
+): Promise<void> {
+  let current = new Date(startDate);
+  const end = new Date(endDate);
+
+  while (current < end) {
+    const chunkEnd = new Date(
+      Math.min(current.getTime() + 7 * 86_400_000, end.getTime())
+    );
+    const leads = await fetchLeadsForRange(accountId, current, chunkEnd);
+
+    if (dryRun) {
+      console.log(
+        `[DRY RUN] ${current.toISOString().slice(0,10)} → ` +
+        `${chunkEnd.toISOString().slice(0,10)}: ${leads.length} leads`
+      );
+    } else {
+      await upsertToStaging(leads);
+      await mergeStagingToWarehouse(accountId);
+      await logCheckpoint(accountId, chunkEnd, leads.length);
+    }
+
+    current = chunkEnd;
+    await new Promise((resolve) => setTimeout(resolve, 1000)); // respect rate limits
+  }
+}</code></pre>
+            </div>
+          </div>
 
           <h3>Write Strategy: Staging + Merge, Never Direct Insert</h3>
           <pre><code class="language-sql">-- 1. Load chunk into staging (isolated from production table)
@@ -882,7 +990,7 @@ INSERT INTO warehouse.leads (lead_id, account_id, form_id, ad_id, created_time, 
 SELECT lead_id, account_id, form_id, ad_id, created_time, field_data, :run_id
 FROM   staging.meta_backfill_stage
 ON CONFLICT (lead_id) DO UPDATE
-  SET field_data     = EXCLUDED.field_data,
+  SET field_data      = EXCLUDED.field_data,
       backfill_run_id = EXCLUDED.backfill_run_id
 WHERE  warehouse.leads.field_data IS DISTINCT FROM EXCLUDED.field_data;
 
@@ -898,6 +1006,16 @@ SELECT COUNT(*) FROM warehouse.leads WHERE backfill_run_id = :run_id;</code></pr
 
           <div class="callout-green callout">
             <strong>Safety rule:</strong> Always run with <code>dry_run=True</code> first, validate counts, then flip to <code>dry_run=False</code> and execute one chunk at a time. Never process an entire account in a single API burst.
+          </div>
+
+          <div class="literature">
+            <h4>Further Reading</h4>
+            <ul>
+              <li><a href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html#backfill" target="_blank" rel="noopener">Apache Airflow — Backfill Concepts</a></li>
+              <li><a href="https://www.postgresql.org/docs/current/tutorial-transactions.html" target="_blank" rel="noopener">PostgreSQL — Transactions</a></li>
+              <li><a href="https://developers.facebook.com/docs/graph-api/overview/rate-limiting" target="_blank" rel="noopener">Meta API — Rate Limits</a></li>
+              <li><a href="https://docs.getdbt.com/reference/commands/run#the---full-refresh-flag" target="_blank" rel="noopener">dbt — Full Refresh vs. Incremental</a></li>
+            </ul>
           </div>
         </div>
       </div>
@@ -964,6 +1082,16 @@ ORDER  BY run_id DESC;</code></pre>
 
           <div class="callout">
             <strong>Decision tree:</strong> Not in raw → lead was never fetched (pagination gap, date range miss, token scope). In raw, not in leads → transform/constraint failure (check error log). In leads, not in CRM → CRM sync issue (reverse direction problem).
+          </div>
+
+          <div class="literature">
+            <h4>Further Reading</h4>
+            <ul>
+              <li><a href="https://supabase.com/docs/guides/database" target="_blank" rel="noopener">Supabase — Database Guide</a></li>
+              <li><a href="https://www.postgresql.org/docs/current/catalog-pg-constraint.html" target="_blank" rel="noopener">PostgreSQL — pg_constraint Catalog</a></li>
+              <li><a href="https://supabase.com/docs/guides/database/inspect" target="_blank" rel="noopener">Supabase — Database Inspection</a></li>
+              <li><a href="https://www.datafold.com/blog/data-lineage-101" target="_blank" rel="noopener">Data Lineage 101 — Datafold</a></li>
+            </ul>
           </div>
         </div>
       </div>
@@ -1053,6 +1181,16 @@ VALUES (:event_id)
 ON CONFLICT DO NOTHING
 RETURNING event_id;
 -- If RETURNING returns nothing → already processed → skip</code></pre>
+
+          <div class="literature">
+            <h4>Further Reading</h4>
+            <ul>
+              <li><a href="https://supabase.com/docs/guides/functions" target="_blank" rel="noopener">Supabase — Edge Functions</a></li>
+              <li><a href="https://www.postgresql.org/docs/current/sql-insert.html" target="_blank" rel="noopener">PostgreSQL — INSERT ON CONFLICT (Upsert)</a></li>
+              <li><a href="https://supabase.com/docs/guides/database/postgres/triggers" target="_blank" rel="noopener">Supabase — Database Triggers</a></li>
+              <li><a href="https://microservices.io/patterns/communication-style/idempotent-consumer.html" target="_blank" rel="noopener">Idempotent Consumer Pattern — microservices.io</a></li>
+            </ul>
+          </div>
         </div>
       </div>
 
@@ -1149,6 +1287,42 @@ LIMIT  10;</code></pre>
               </tr>
             </tbody>
           </table>
+
+          <div class="literature">
+            <h4>Further Reading</h4>
+            <ul>
+              <li><a href="https://www.postgresql.org/docs/current/ddl-constraints.html" target="_blank" rel="noopener">PostgreSQL — Constraints</a></li>
+              <li><a href="https://www.postgresql.org/docs/current/sql-createtrigger.html" target="_blank" rel="noopener">PostgreSQL — CREATE TRIGGER</a></li>
+              <li><a href="https://supabase.com/docs/guides/database/migrations" target="_blank" rel="noopener">Supabase — Database Migrations</a></li>
+              <li><a href="https://fly.io/blog/schema-migrations-and-deploys/" target="_blank" rel="noopener">Safe Schema Migrations — Fly.io</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- THANKS -->
+      <div class="thanks-section" id="thanks">
+        <h2>Acknowledgements</h2>
+        <p>Special thanks to these Data Engineers whose knowledge and experience helped shape these answers.</p>
+        <div class="thanks-cards">
+          <div class="thanks-card">
+            <div class="thanks-avatar">JZ</div>
+            <div class="thanks-name">Jose Zepeda</div>
+            <div class="thanks-company">Data Engineer @ BBVA</div>
+            <a class="thanks-linkedin" href="https://www.linkedin.com/in/jose-zepeda-martinez-49228411a/" target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              LinkedIn
+            </a>
+          </div>
+          <div class="thanks-card">
+            <div class="thanks-avatar">BR</div>
+            <div class="thanks-name">Brian Romero</div>
+            <div class="thanks-company">Data Engineer @ Nyvia</div>
+            <a class="thanks-linkedin" href="https://www.linkedin.com/in/brian-romero-rojas/" target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              LinkedIn
+            </a>
+          </div>
         </div>
       </div>
 
@@ -1157,18 +1331,32 @@ LIMIT  10;</code></pre>
 </div>
 
 <script>
-  // Toggle accordion
+  // ── Toggle accordion ──
   function toggleCard(header) {
-    const card = header.closest('.q-card');
-    card.classList.toggle('open');
+    header.closest('.q-card').classList.toggle('open');
   }
 
-  // Highlight.js init
+  // ── Language tab switcher ──
+  function switchTab(btn, paneId) {
+    const container = btn.closest('.lang-tabs');
+    container.querySelectorAll('.lang-tab-btn').forEach(b => b.classList.remove('active'));
+    container.querySelectorAll('.lang-tab-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const pane = document.getElementById(paneId);
+    pane.classList.add('active');
+    // Highlight the newly shown code block if not already done
+    const codeEl = pane.querySelector('code');
+    if (codeEl && !codeEl.dataset.highlighted) {
+      hljs.highlightElement(codeEl);
+    }
+  }
+
+  // ── Highlight.js init ──
   document.addEventListener('DOMContentLoaded', () => {
     hljs.highlightAll();
 
     // Sidebar active link on scroll
-    const sections = document.querySelectorAll('.q-card[id]');
+    const sections = document.querySelectorAll('[id]');
     const links = document.querySelectorAll('.sidebar-nav a');
 
     const observer = new IntersectionObserver((entries) => {
